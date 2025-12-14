@@ -70,7 +70,7 @@ function loginUser() {
   }
 
   axios.post(
-      "http://localhost:8080/api/auth/login",
+      "http://192.168.100.4:8080/api/auth/login",
       { email, password },
       { withCredentials: true } // Needed for Spring Boot session cookies
     )

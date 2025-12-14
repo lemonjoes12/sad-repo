@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone Details</title>
+    <link rel="stylesheet" href="/Frontend/CSS/DisplayQrcode.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Capstone Details</h1>
+
+        <div class="field">
+            <label><i class="fas fa-heading"></i> Title:</label>
+            <span id="title">Loading...</span>
+        </div>
+
+        <div class="field">
+            <label><i class="fas fa-calendar-alt"></i> Year:</label>
+            <span id="year">Loading...</span>
+        </div>
+
+        <div class="field abstract">
+            <label><i class="fas fa-file-alt"></i> Abstract:</label>
+            <div class="abstract-content" id="abstract">Loading...</div>
+        </div>
+
+        <div class="field">
+            <label><i class="fas fa-chalkboard-teacher"></i> Professor:</label>
+            <span id="professor">Loading...</span>
+        </div>
+
+        <div class="field">
+            <label><i class="fas fa-tags"></i> Category:</label>
+            <span id="category">Loading...</span>
+        </div>
+
+        <div class="field">
+            <label><i class="fas fa-users"></i> Students:</label>
+            <div class="students-list" id="students">Loading...</div>
+        </div>
+
+        <!-- PICTURES SECTION -->
+        <div class="field full-width">
+            <label><i class="fas fa-images"></i> Pictures:</label>
+            <div class="pictures-grid" id="pictures">
+                <!-- Pictures will be loaded here -->
+            </div>
+        </div>
+
+        <!-- SOFT COPIES SECTION -->
+        <div class="field full-width">
+            <label><i class="fas fa-file-pdf"></i> Soft Copies:</label>
+            <div class="softcopies" id="softcopies">
+                <!-- Soft copies will be loaded here -->
+            </div>
+        </div>
+
+        <!-- BACK BUTTON -->
+        <div class="buttons">
+          
+            <button onclick="window.print()">
+                <i class="fas fa-print"></i> Print Details
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Image Modal (hidden by default) -->
+    <div class="image-modal" id="imageModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle"></div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-image-container">
+                <img class="modal-image" id="modalImage" src="" alt="">
+            </div>
+            <div class="modal-navigation">
+                <button class="modal-nav-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <div class="modal-counter" id="imageCounter">1 / 1</div>
+                <button class="modal-nav-btn" id="nextBtn">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        // Get the capstone ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        // Global variables for image modal
+        let currentImages = [];
+        let currentIndex = 0;
+
+        // Modal elements
+        const imageModal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const imageCounter = document.getElementById('imageCounter');
+        const closeModal = document.getElementById('closeModal');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Function to open image modal
+        function openImageModal(images, index) {
+            currentImages = images;
+            currentIndex = index;
+            
+            modalImage.src = images[index].url;
+            modalTitle.textContent = images[index].caption || `Image ${index + 1}`;
+            imageCounter.textContent = `${index + 1} / ${images.length}`;
+            
+            imageModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Update button states
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === images.length - 1;
+        }
+
+        // Function to close image modal
+        function closeImageModal() {
+            imageModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Function to show next image
+        function showNextImage() {
+            if (currentIndex < currentImages.length - 1) {
+                currentIndex++;
+                modalImage.src = currentImages[currentIndex].url;
+                modalTitle.textContent = currentImages[currentIndex].caption || `Image ${currentIndex + 1}`;
+                imageCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+                
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === currentImages.length - 1;
+            }
+        }
+
+        // Function to show previous image
+        function showPrevImage() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                modalImage.src = currentImages[currentIndex].url;
+                modalTitle.textContent = currentImages[currentIndex].caption || `Image ${currentIndex + 1}`;
+                imageCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+                
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === currentImages.length - 1;
+            }
+        }
+
+        // Event listeners for modal
+        closeModal.addEventListener('click', closeImageModal);
+        prevBtn.addEventListener('click', showPrevImage);
+        nextBtn.addEventListener('click', showNextImage);
+
+        // Close modal when clicking outside
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) {
+                closeImageModal();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!imageModal.classList.contains('active')) return;
+            
+            if (e.key === 'Escape') closeImageModal();
+            if (e.key === 'ArrowRight') showNextImage();
+            if (e.key === 'ArrowLeft') showPrevImage();
+        });
+
+        if (id) {
+            axios.get(`http://192.168.100.4:8080/api/capstone/view-capstone/${id}`)
+                .then(response => {
+                    const data = response.data;
+                    
+                    // Display basic info
+                    document.getElementById("title").textContent = data.title || "No title available";
+                    
+                    // Year with badge
+                    const yearSpan = document.getElementById("year");
+                    yearSpan.innerHTML = `<span class="year-badge">${data.year || "N/A"}</span>`;
+                    
+                    // Abstract
+                    document.getElementById("abstract").textContent = data.abstractDescription || "No abstract available";
+                    
+                    // Professor
+                    document.getElementById("professor").textContent = data.professor || "Not specified";
+                    
+                    // Category with badge
+                    document.getElementById("category").innerHTML = `
+                        <span class="status-badge">
+                            <i class="fas fa-tag"></i> ${data.categoryName || "Uncategorized"}
+                        </span>`;
+                    
+                    // Students - create list
+                    const studentsDiv = document.getElementById("students");
+                    if (data.student && data.student.length > 0) {
+                        studentsDiv.innerHTML = ''; // Clear loading text
+                        data.student.forEach(student => {
+                            const studentItem = document.createElement('div');
+                            studentItem.className = 'student-item';
+                            studentItem.innerHTML = `
+                                <i class="fas fa-user-graduate"></i>
+                                <span class="student-name">${student.name || "Unknown"}</span>
+                                <span class="student-course">${student.courseSection || ""}</span>
+                            `;
+                            studentsDiv.appendChild(studentItem);
+                        });
+                    } else {
+                        studentsDiv.innerHTML = '<div class="empty-state"><p>No students listed</p></div>';
+                    }
+
+                    // Pictures
+                    const picturesDiv = document.getElementById("pictures");
+                    if (data.pictureUrl && data.pictureUrl.length > 0) {
+                        // Prepare images array for modal
+                        const imagesForModal = [];
+                        
+                        data.pictureUrl.forEach((url, index) => {
+                            imagesForModal.push({
+                                url: url,
+                                caption: `Image ${index + 1}`
+                            });
+                            
+                            const pictureItem = document.createElement('div');
+                            pictureItem.className = 'picture-item';
+                            pictureItem.innerHTML = `
+                                <div class="picture-image-container">
+                                    <img src="${url}" 
+                                         alt="Image ${index + 1}" 
+                                         class="preview-image"
+                                         onerror="this.src='https://via.placeholder.com/150/1a1a1a/4CAF50?text=No+Image'">
+                                </div>
+                                <div class="picture-caption">Image ${index + 1}</div>
+                            `;
+                            
+                            // Add click event to open modal
+                            pictureItem.addEventListener('click', () => {
+                                openImageModal(imagesForModal, index);
+                            });
+                            
+                            picturesDiv.appendChild(pictureItem);
+                        });
+                    } else {
+                        picturesDiv.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-image"></i>
+                                <p>No pictures available</p>
+                            </div>`;
+                    }
+
+                    // Soft copies
+                    const softcopiesDiv = document.getElementById("softcopies");
+                    if (data.softcopyUrl && data.softcopyUrl.length > 0) {
+                        data.softcopyUrl.forEach((url, index) => {
+                            const docItem = document.createElement('a');
+                            docItem.className = 'doc-item';
+                            docItem.href = url;
+                            docItem.target = "_blank";
+                            docItem.innerHTML = `
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Document ${index + 1}</span>
+                            `;
+                            softcopiesDiv.appendChild(docItem);
+                        });
+                    } else {
+                        softcopiesDiv.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-file"></i>
+                                <p>No soft copies available</p>
+                            </div>`;
+                    }
+
+                })
+                .catch(error => {
+                    console.error(error);
+                    alert("Failed to load capstone data!");
+                    // Show error state
+                    document.getElementById("title").textContent = "Error loading data";
+                    document.getElementById("abstract").textContent = "Please try again later.";
+                });
+        } else {
+            alert("No capstone ID provided in URL!");
+            window.location.href = "/"; // Redirect to home page
+        }
+    </script>
+</body>
+</html>

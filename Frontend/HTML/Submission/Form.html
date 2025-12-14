@@ -5,35 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Submission Form</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
- <link rel="stylesheet" href="/Frontend/CSS/Submission/Form.css" />
+  <link rel="stylesheet" href="/Frontend/CSS/Submission/Form.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
-
-<section class="category-section" aria-labelledby="categoryHeading">
-  <h2 id="categoryHeading">Select Project Category</h2>
-  <div class="category-buttons">
-    <button type="button" class="category-btn" data-category="applicationDevelopment">
-      <img src="/Frontend/IMAGES/AppdevIcon.png" alt="Application Development" class="category-image">
-      <span>Application Development</span>
-    </button>
-    <button type="button" class="category-btn" data-category="internetOfThings">
-      <img src="/Frontend/IMAGES/iot.png" alt="Internet of Things" class="category-image">
-      <span>Internet of Things</span>
-    </button>
-    <button type="button" class="category-btn" data-category="gameDevelopment">
-      <img src="/Frontend/IMAGES/GamedevIcon.png" alt="Game Development" class="category-image">
-      <span>Game Development</span>
-    </button>
-    <button type="button" class="category-btn" data-category="webApplication">
-      <img src="/Frontend/IMAGES/WebapplicaitonIcon.png" alt="Web Application" class="category-image">
-      <span>Web Application</span>
-    </button>
-  </div>
-</section>
-
 <body>
-  <main class="form-container" role="main">
-    <!-- Category Selection -->
  
+    <!-- Category Selection -->
+    <section class="category-section" aria-labelledby="categoryHeading">
+      <h2 id="categoryHeading">Select Project Category</h2>
+      <div class="category-buttons">
+        <button type="button" class="category-btn" data-category="applicationDevelopment">
+          <img src="/Frontend/IMAGES/AppdevIcon.png" alt="Application Development" class="category-image">
+          <span>Application Development</span>
+        </button>
+        <button type="button" class="category-btn" data-category="internetOfThings">
+          <img src="/Frontend/IMAGES/iot.png" alt="Internet of Things" class="category-image">
+          <span>Internet of Things</span>
+        </button>
+        <button type="button" class="category-btn" data-category="gameDevelopment">
+          <img src="/Frontend/IMAGES/GamedevIcon.png" alt="Game Development" class="category-image">
+          <span>Game Development</span>
+        </button>
+        <button type="button" class="category-btn" data-category="webApplication">
+          <img src="/Frontend/IMAGES/WebapplicaitonIcon.png" alt="Web Application" class="category-image">
+          <span>Web Application</span>
+        </button>
+      </div>
+    </section>
 
     <header class="form-header" role="banner">
       <div class="header-content">
@@ -59,7 +57,7 @@
         </div>
       </section>
 
-      <!-- Right Column - STATUS MOVED HERE BESIDE PDF UPLOAD -->
+      <!-- Right Column -->
       <section class="form-column">
         <div class="form-group">
           <label for="projAbstract">Abstract </label>
@@ -113,9 +111,9 @@
       </div>
     </section>
 
-    <!-- Group Members with NEW DESIGN -->
-    <section class="group-members-section" aria-labelledby="groupHeading">
-      <h3 id="groupHeading">Group Members</h3>
+    <!-- Group Members -->
+   
+      <h3 id="groupHeading">GROUPMEMBERS</h3>
       
       <div class="members-form-container">
         <div class="members-input-card">
@@ -174,12 +172,12 @@
           </div>
         </div>
       </div>
-    </section>
+  
 
     <!-- Centered GREEN Submit Button -->
     <div class="submit-section">
       <button type="button" class="btn-submit-project" id="btnSubmitProject">
-        
+       
         <span>Submit Project</span>
       </button>
     </div>
@@ -217,7 +215,7 @@
         <div class="popup-buttons">
           <button class="btn btn-primary close-error-btn">OK</button>
         </div>
-      </div>
+      </div>eee
     </div>
 
     <!-- Inline messages -->
@@ -226,7 +224,5 @@
       <p>Form cleared successfully!</p>
     </div>
   </main>
-
- 
 </body>
 </html>

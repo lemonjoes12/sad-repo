@@ -1,29 +1,78 @@
 /* ================= MISSION & VISION SECTION STYLES ================= */
 .mission-vision-section {
-    margin-top: 40px;
+    margin-top: 60px;
+    padding: 60px 20px;
+   
+    border-radius: 30px;
 }
 
 .mission-vision-content {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    max-width: 1200px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
-
-
 /* ================= GREEN GLASS MODERN CARD STYLES ================= */
 .mv-card {
-    background: linear-gradient(135deg, rgba(34, 139, 34, 0.15) 0%, rgba(50, 205, 50, 0.1) 100%);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border-radius: 24px;
-    padding: 50px 40px;
-    border: 1px solid rgba(144, 238, 144, 0.3);
-    box-shadow: 0 8px 32px rgba(0, 100, 0, 0.2);
-    position: relative;
-    overflow: hidden;
+   background: linear-gradient(
+    135deg,
+    rgba(15, 61, 22, 0.993) 0%,   /* Darker green */
+    rgb(38, 83, 43) 50%,
+    rgb(15, 61, 22, 0.993) 100%
+  );
+
+  border-radius: 24px;
+  padding: 40px;
+  border: 1.5px solid rgba(34, 139, 34, 0.4); /* darker green border */
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+  display: block;
+  position: relative;
+  overflow: hidden;
+
+  /* Green glass effect */
+  box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 0 35px rgba(34, 139, 34, 0.15);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  /* Smooth entrance */
+  animation: slideInUp 0.6s ease-out;
+}
+
+.mv-card:hover {
+    background: linear-gradient(
+    135deg,
+    rgba(15, 61, 22, 0.993) 0%,   /* Darker green */
+    rgb(38, 83, 43) 50%,
+    rgb(15, 61, 22, 0.993) 100%
+  );
+
+  border-radius: 24px;
+  padding: 40px;
+  border: 1.5px solid rgba(34, 139, 34, 0.4); /* darker green border */
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+  display: block;
+  position: relative;
+  overflow: hidden;
+
+  /* Green glass effect */
+  box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 0 35px rgba(34, 139, 34, 0.15);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  /* Smooth entrance */
+  animation: slideInUp 0.6s ease-out;
 }
 
 .mv-card::before {
@@ -32,25 +81,25 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(144, 238, 144, 0.6), transparent);
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(85, 185, 96, 0.8), transparent);
 }
 
 .mv-card::after {
     content: '';
     position: absolute;
     top: -50%;
-    left: -50%;
+    right: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle, rgba(0, 255, 127, 0.1) 0%, transparent 70%);
-    opacity: 0.6;
+    background: radial-gradient(circle, rgba(85, 185, 96, 0.08) 0%, transparent 70%);
+    opacity: 0.5;
 }
 
 .mv-header {
     text-align: center;
-    margin-bottom: 40px;
-    padding-bottom: 25px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
     position: relative;
 }
 
@@ -60,25 +109,27 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 80px;
+    width: 60px;
     height: 3px;
-    background: linear-gradient(90deg, #32CD32, #228B22, #006400);
+    background: linear-gradient(90deg, #55b960, #2d7536, #55b960);
     border-radius: 2px;
+    box-shadow: 0 0 10px rgba(85, 185, 96, 0.5);
 }
 
 .mv-title {
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     font-weight: 700;
     color: #ffffff;
     margin: 0;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    text-shadow: 2px 2px 4px rgba(0, 100, 0, 0.5);
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* ================= MISSION CARD SPECIFIC STYLES ================= */
 .mission-card .mv-body {
-    text-align: center;
+    text-align: left;
+    flex: 1;
 }
 
 .mv-list {
@@ -86,170 +137,141 @@
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 15px;
+    gap: 12px;
 }
 
 .mv-item {
-    font-size: 1.4rem;
-    color: #f0fff0;
-    line-height: 1.6;
-    padding: 18px 25px 18px 45px;
-    background: rgba(34, 139, 34, 0.2);
-    border-radius: 16px;
-    border: 1px solid rgba(144, 238, 144, 0.4);
+    font-size: 1.1rem;
+    color: #e8f5e8;
+    line-height: 1.5;
+    padding: 14px 18px 14px 40px;
+    background: rgba(85, 185, 96, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(85, 185, 96, 0.3);
     backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
 }
 
 .mv-item:hover {
-    background: rgba(50, 205, 50, 0.25);
-    transform: translateX(8px);
-    border-color: rgba(0, 255, 127, 0.6);
-    box-shadow: 0 4px 15px rgba(0, 100, 0, 0.3);
+    background: rgba(85, 185, 96, 0.2);
+    transform: translateX(6px);
+    border-color: rgba(85, 185, 96, 0.6);
+    box-shadow: 0 4px 12px rgba(85, 185, 96, 0.2);
 }
 
 .mv-item::before {
-    content: '✓';
+    content: '→';
     position: absolute;
-    left: 20px;
+    left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #32CD32;
-    font-size: 1.4rem;
+    color: #55b960;
+    font-size: 1.2rem;
     font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.mv-item:hover::before {
+    transform: translateY(-50%) translateX(3px);
 }
 
 /* ================= VISION CARD SPECIFIC STYLES ================= */
 .vision-card .mv-body {
     text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .vision-text {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     color: #f0fff0;
-    line-height: 1.8;
+    line-height: 1.7;
     margin: 0;
     padding: 30px;
-    background: rgba(46, 139, 87, 0.2);
-    border-radius: 16px;
-    border: 1px solid rgba(102, 205, 170, 0.4);
+    background: rgba(85, 185, 96, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(85, 185, 96, 0.3);
     backdrop-filter: blur(10px);
     font-style: italic;
     position: relative;
+    transition: all 0.3s ease;
+}
+
+.vision-text:hover {
+    background: rgba(85, 185, 96, 0.15);
+    border-color: rgba(85, 185, 96, 0.5);
+    box-shadow: 0 4px 12px rgba(85, 185, 96, 0.2);
 }
 
 .vision-text::before,
 .vision-text::after {
     content: '"';
-    font-size: 3rem;
-    color: rgba(50, 205, 50, 0.7);
+    font-size: 2.5rem;
+    color: rgba(85, 185, 96, 0.6);
     position: absolute;
+    font-weight: bold;
 }
 
 .vision-text::before {
-    top: 10px;
-    left: 15px;
+    top: 5px;
+    left: 10px;
 }
 
 .vision-text::after {
-    bottom: 10px;
-    right: 15px;
+    bottom: 5px;
+    right: 10px;
 }
 
 /* ================= CORE VALUES CARD SPECIFIC STYLES ================= */
 .values-card .mv-body {
     text-align: center;
+    flex: 1;
 }
 
 .values-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    margin-top: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
 }
 
 .value-item {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: #f0fff0;
-    padding: 20px 15px;
-    background: rgba(60, 179, 113, 0.2);
-    border-radius: 16px;
-    border: 1px solid rgba(144, 238, 144, 0.4);
+    padding: 18px 14px;
+    background: rgba(85, 185, 96, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(85, 185, 96, 0.3);
     backdrop-filter: blur(10px);
     text-align: center;
-    transition: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
 }
 
-/* ================= RESPONSIVE DESIGN ================= */
-@media (max-width: 768px) {
-    .mission-vision-background {
-        padding: 40px 20px;
-    }
-    
-    .mv-card {
-        padding: 35px 25px;
-    }
-    
-    .mv-title {
-        font-size: 2.2rem;
-    }
-    
-    .mv-item {
-        font-size: 1.2rem;
-        padding: 15px 20px 15px 40px;
-    }
-    
-    .vision-text {
-        font-size: 1.4rem;
-        padding: 25px;
-    }
-    
-    .value-item {
-        font-size: 1.1rem;
-        padding: 18px 12px;
-    }
-    
-    .values-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 12px;
-    }
+.value-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(85, 185, 96, 0.2), transparent);
+    transition: left 0.5s ease;
 }
 
-@media (max-width: 480px) {
-    .mission-vision-section {
-        margin-top: 20px;
-    }
-    
-    .mission-vision-background {
-        padding: 30px 15px;
-    }
-    
-    .mv-card {
-        padding: 25px 20px;
-    }
-    
-    .mv-title {
-        font-size: 1.8rem;
-    }
-    
-    .mv-item {
-        font-size: 1.1rem;
-        padding: 12px 15px 12px 35px;
-    }
-    
-    .vision-text {
-        font-size: 1.2rem;
-        padding: 20px;
-    }
-    
-    .value-item {
-        font-size: 1rem;
-        padding: 15px 10px;
-    }
-    
-    .values-grid {
-        grid-template-columns: 1fr;
-    }
+.value-item:hover {
+    background: rgba(85, 185, 96, 0.2);
+    border-color: rgba(85, 185, 96, 0.6);
+    box-shadow: 0 4px 12px rgba(85, 185, 96, 0.2);
+    transform: translateY(-4px);
 }
+
+.value-item:hover::before {
+    left: 100%;
+}
+

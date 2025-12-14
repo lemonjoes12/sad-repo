@@ -110,13 +110,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // If all valid, show success
       if (isValid) {
+    
+    axios.post("http://192.168.100.4:8080/api/auth/change-password", 
+      {
+        oldPassword: oldPassword.value,
+        newPassword: newPassword.value,
+        confirmPassword: confirmPassword.value },
+        {
+        withCredentials: true // << important for session auth
+    })
+    .then((response) => {
+        console.log("Password change response:", response.data);
+
+        // Show success popup
         if (successPopup) {
-          successPopup.classList.add("show");
+            successPopup.classList.add("show");
         } else {
-          alert("Password changed successfully!");
-          window.location.href = "/Frontend/HTML/profile.html";
+            alert("Password changed successfully!");
+            window.location.href = "/Frontend/HTML/profile.html";
         }
-      }
+    })
+    .catch((error) => {
+        console.error("Error changing password:", error);
+
+        // Show error on oldPassword if backend says old password is wrong
+        if (error.response && error.response.data && error.response.data.message) {
+            oldPasswordError.textContent = error.response.data.message;
+        } else {
+            alert("Failed to change password. Please try again.");
+        }
+    });
+}
+
     });
   }
 

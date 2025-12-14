@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone Details</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/Frontend/CSS/ViewManagement.css">
+</head>
+<body>
+    <div class="container">
+        <!-- BACK BUTTON -->
+        <div class="back-btn-container">
+            <button id="backBtn" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Management
+            </button>
+        </div>
+
+        <!-- PAGE TITLE -->
+        <h1 class="page-title">Capstone Project Details</h1>
+
+        <!-- DETAILS GRID -->
+        <div class="details-grid">
+            <!-- TITLE -->
+            <div class="detail-field" id="titleField">
+                <div class="field-label">
+                    <i class="fas fa-heading"></i> Project Title
+                </div>
+                <div class="field-content" id="title">Loading...</div>
+            </div>
+
+            <!-- YEAR -->
+            <div class="detail-field" id="yearField">
+                <div class="field-label">
+                    <i class="fas fa-calendar-alt"></i> Year
+                </div>
+                <div class="field-content">
+                    <span class="year-badge" id="year">Loading...</span>
+                </div>
+            </div>
+
+            <!-- PROFESSOR -->
+            <div class="detail-field" id="professorField">
+                <div class="field-label">
+                    <i class="fas fa-user-tie"></i> Professor
+                </div>
+                <div class="field-content" id="professor">Loading...</div>
+            </div>
+
+            <!-- CATEGORY -->
+            <div class="detail-field" id="categoryField">
+                <div class="field-label">
+                    <i class="fas fa-tag"></i> Category
+                </div>
+                <div class="field-content" id="category">Loading...</div>
+            </div>
+
+            <!-- STUDENTS -->
+            <div class="detail-field" id="studentsField">
+                <div class="field-label">
+                    <i class="fas fa-users"></i> Students
+                </div>
+                <div class="field-content">
+                    <div class="students-list" id="students">
+                        <div class="loading">Loading students...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABSTRACT -->
+            <div class="detail-field" id="abstractField">
+                <div class="field-label">
+                    <i class="fas fa-file-alt"></i> Abstract
+                </div>
+                <div class="field-content" id="abstract">Loading...</div>
+            </div>
+        </div>
+
+        <!-- PICTURES SECTION -->
+        <div class="media-section">
+            <h3 class="media-title">
+                <i class="fas fa-images"></i> Project Pictures
+            </h3>
+            <div class="pictures-grid" id="pictures">
+                <div class="empty-media">
+                    <i class="fas fa-image"></i>
+                    <p>No pictures available</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOFT COPIES SECTION -->
+        <div class="media-section">
+            <h3 class="media-title">
+                <i class="fas fa-file-pdf"></i> Soft Copies
+            </h3>
+            <div class="softcopies-list" id="softcopies">
+                <div class="empty-media">
+                    <i class="fas fa-file"></i>
+                    <p>No documents available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Add this BEFORE the closing body tag in your ViewManagement.html -->
+<div id="imageModal" class="image-modal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">Image Preview</div>
+            <button class="close-modal" onclick="closeImageModal()">&times;</button>
+        </div>
+        
+        <div class="modal-image-container">
+            <img id="modalImage" class="modal-image" src="" alt="Full Size Image">
+        </div>
+        
+        <div class="modal-navigation">
+            <button class="modal-nav-btn prev-btn" id="prevBtn" onclick="prevImage()">
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            
+            <div class="modal-counter" id="modalCounter">1 / 1</div>
+            
+            <button class="modal-nav-btn next-btn" id="nextBtn" onclick="nextImage()">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="keyboard-hint">Press ← → to navigate, ESC to close</div>
+</div>
+</body>
+</html>

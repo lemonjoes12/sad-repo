@@ -2,7 +2,7 @@
 * {
   margin: 0;
   padding: 0;
- box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html, body {
@@ -10,41 +10,40 @@ html, body {
   font-family: "Roboto", sans-serif;
   background-color: #1a1a1a;
   color: #ffffff;
-  
 }
 
 #dynamicContent {
-    background: url('/Frontend/IMAGES/background.png') no-repeat center center;
-    background-size: cover;
+  background: url('/Frontend/IMAGES/background.jpg') no-repeat center center;
+  background-size: cover;
 }
 
 /* ================= WELCOME SECTION STYLES ================= */
 .welcome-section {
-    padding: 40px 20px;
-    text-align: center;
-}
+  padding: 40px 20px;
+  text-align: center;
+} 
 
 .welcome-content {
-    max-width: 800px;
-    margin: 0 auto 60px auto;
+  max-width: 800px;
+  margin: 0 auto 60px auto;
 }
 
 .welcome-title {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    line-height: 1.2;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  line-height: 1.2;
 }
 
 .welcome-subtitle {
-    font-size: 1.8rem;
-    color: #e8f5e8;
-    margin-bottom: 0;
-    font-weight: 400;
-    opacity: 0.9;
-    line-height: 1.4;
+  font-size: 1.8rem;
+  color: #e8f5e8;
+  margin-bottom: 0;
+  font-weight: 400;
+  opacity: 0.9;
+  line-height: 1.4;
 }
 
 /* ===== Dashboard Container ===== */
@@ -57,404 +56,399 @@ html, body {
 
 /* ===== SIDEBAR ===== */
 .sidebar {
-    width: 280px;
-    background: linear-gradient(135deg, #0b280f, #00730d);
-    display: flex;
-    flex-direction: column;
- 
-    transition: width 0.3s ease;
-    z-index: 100;
-    position: relative;
-    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
-    min-height: 100vh;
+  width: 280px;
+
+  background: linear-gradient( #0d2710 0%, #1ca72c 50%, #204725 100%);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  z-index: 100;
+  position: relative;
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+  min-height: 100vh;
 }
 
-/* Remove the top gradient border */
 .sidebar::before {
-    display: none;
+  display: none;
 }
 
 /* Sidebar Header */
 .sidebar-header {
-    padding: 28px 20px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    justify-content: center;
-    position: relative;
-   
-    backdrop-filter: blur(5px);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  position: relative;
+  backdrop-filter: blur(5px);
 }
 
 /* Logo enhancement - removed circle effect */
 .logo-icon {
-    width: 120px;
-    height: auto;
-    border: none;
-    background: none;
-    box-shadow: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    transition: transform 0.3s ease;
+  width: 120px;
+  height: auto;
+  border: none;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.3s ease;
 }
 
 .logo-icon:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 /* Remove the circular gradient effect */
 .logo-icon::after {
-    display: none;
+  display: none;
 }
 
 .actual-logo {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
-    transition: filter 0.3s ease;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  transition: filter 0.3s ease;
 }
 
 .logo-icon:hover .actual-logo {
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
 }
 
 /* Header title enhancement - consistent green theme */
 .sidebar-header h1 {
-    font-size: 26px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 1px;
-    margin-top: 0;
-    text-transform: uppercase;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    position: relative;
-    padding-bottom: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-top: 0;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  padding-bottom: 8px;
 }
 
 .sidebar-header h1::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 25%;
-    width: 50%;
-    height: 2px;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(0, 255, 136, 0.8), 
-        transparent);
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(0, 255, 136, 0.8), 
+    transparent);
 }
 
 /* Menu Navigation */
 .menu {
-    flex: 1;
-    padding: 25px 0;
-    overflow-y: auto;
-    position: relative;
+  flex: 1;
+  padding: 25px 0;
+  overflow-y: auto;
+  position: relative;
 }
 
 /* Remove the pattern overlay */
 .menu::before {
-    display: none;
+  display: none;
 }
 
 /* Menu Items */
 .menu-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 20px;
-    color: rgba(255, 255, 255, 0.9);
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    border-left: 4px solid transparent;
-    position: relative;
-    margin: 0 15px 8px 15px;
-    border-radius: 8px;
-    overflow: hidden;
-    background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  position: relative;
+  margin: 0 15px 8px 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(72, 78, 61, 0.15);
 }
 
 /* Simplify hover effect */
 .menu-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(0, 255, 136, 0.1), 
-        transparent);
-    transition: left 0.6s ease;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(0, 255, 136, 0.1), 
+    transparent);
+  transition: left 0.6s ease;
 }
 
 .menu-item:hover::before {
-    left: 100%;
+  left: 100%;
 }
 
 .menu-icon {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    display: inline-block;
-    filter: brightness(0) invert(1);
-    opacity: 0.9;
-    transition: all 0.3s ease;
-    z-index: 1;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: inline-block;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: all 0.3s ease;
+  z-index: 1;
 }
 
 .menu-item span {
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    transition: all 0.3s ease;
-    z-index: 1;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  z-index: 1;
 }
 
 /* Large Menu Items */
 .menu-item.large {
-    padding: 18px 24px;
-    margin: 0 15px 12px 15px;
-    border-radius: 10px;
+  padding: 18px 24px;
+  margin: 0 15px 12px 15px;
+  border-radius: 10px;
 }
 
 .menu-item.large .menu-icon {
-    width: 32px;
-    height: 32px;
+  width: 32px;
+  height: 32px;
 }
 
 .menu-item.large span {
-    font-size: 16px;
-    font-weight: 600;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 /* Active State - consistent green theme */
 .menu-item.active {
-    background: linear-gradient(135deg, 
-        rgba(0, 115, 13, 0.3) 0%, 
-        rgba(11, 40, 15, 0.2) 100%);
-    color: #ffffff;
-    border-left-color: #00ff88;
-    font-weight: 600;
-    box-shadow: 
-        inset 0 0 20px rgba(0, 255, 136, 0.15),
-        0 4px 15px rgba(0, 0, 0, 0.2);
-    transform: translateX(5px);
+  background: linear-gradient(135deg, 
+    rgba(0, 115, 13, 0.3) 0%, 
+    rgba(11, 40, 15, 0.2) 100%);
+  color: #ffffff;
+  border-left-color: #00ff88;
+  font-weight: 600;
+  box-shadow: 
+    inset 0 0 20px rgba(0, 255, 136, 0.15),
+    0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: translateX(5px);
 }
 
 .menu-item.active .menu-icon {
-    filter: brightness(0) invert(1) sepia(1) hue-rotate(90deg) saturate(5);
-    opacity: 1;
+  filter: brightness(0) invert(1) sepia(1) hue-rotate(90deg) saturate(5);
+  opacity: 1;
 }
 
 /* Remove the pulse animation */
 .menu-item.active::after {
-    display: none;
+  display: none;
 }
 
 @keyframes pulse {
-    0% {
-        box-shadow: 0 0 0 0 rgba(46, 209, 88, 0.7);
-    }
-    70% {
-        box-shadow: 0 0 0 6px rgba(46, 209, 88, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(46, 209, 88, 0);
-    }
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 209, 88, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(46, 209, 88, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 209, 88, 0);
+  }
 }
 
 /* Hover Effects - consistent green theme */
 .menu-item:hover {
-    background: linear-gradient(135deg, 
-        rgba(0, 115, 13, 0.2) 0%, 
-        rgba(11, 40, 15, 0.1) 100%);
-    color: #ffffff;
-    border-left-color: #00ff88;
-    padding-left: 24px;
-    transform: translateX(5px);
+  background: linear-gradient(135deg, 
+    rgba(0, 115, 13, 0.2) 0%, 
+    rgba(11, 40, 15, 0.1) 100%);
+  color: #ffffff;
+  border-left-color: #00ff88;
+  padding-left: 24px;
+  transform: translateX(5px);
 }
 
 .menu-item:hover .menu-icon {
-    transform: scale(1.1);
-    opacity: 1;
+  transform: scale(1.1);
+  opacity: 1;
 }
 
-/* Profile Section */
 /* ========================= IMPROVED PROFILE SECTION ========================= */
-
 /* Profile Section - Modern Design */
 .profile-section {
-    padding: 20px 16px;
-    margin-top: auto; /* Push to bottom */
-    position: relative;
+  padding: 20px 16px;
+  margin-top: auto; /* Push to bottom */
+  position: relative;
 }
 
 /* Remove link styling completely */
 .profile-btn {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    cursor: pointer;
-    background: none;
-    border: none;
-    width: 100%;
-    text-align: left;
-    padding: 0;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 0;
 }
 
 /* Enhanced Profile Info Card */
 .profile-info {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    background: linear-gradient(135deg, 
-        rgba(255, 255, 255, 0.08) 0%, 
-        rgba(255, 255, 255, 0.05) 100%);
-    border-radius: 12px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Add subtle shine effect on hover */
 .profile-info::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(255, 255, 255, 0.1), 
-        transparent);
-    transition: left 0.6s ease;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent);
+  transition: left 0.6s ease;
 }
 
 .profile-info:hover::before {
-    left: 100%;
+  left: 100%;
 }
 
 /* Hover Effects */
 .profile-info:hover {
-    background: linear-gradient(135deg, 
-        rgba(255, 255, 255, 0.12) 0%, 
-        rgba(255, 255, 255, 0.08) 100%);
-    border-color: rgba(0, 255, 136, 0.2);
-    transform: translateY(-2px);
-    box-shadow: 
-        0 6px 20px rgba(0, 0, 0, 0.15),
-        0 2px 8px rgba(0, 255, 136, 0.1);
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.12) 0%, 
+    rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(0, 255, 136, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 255, 136, 0.1);
 }
 
 /* Enhanced Profile Picture */
 .profile-pic {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(0, 255, 136, 0.4);
-    padding: 2px;
-    background: linear-gradient(135deg, 
-        rgba(0, 115, 13, 0.3), 
-        rgba(11, 40, 15, 0.2));
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 255, 136, 0.4);
+  padding: 2px;
+  background: linear-gradient(135deg, 
+    rgba(0, 115, 13, 0.3), 
+    rgba(11, 40, 15, 0.2));
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .profile-info:hover .profile-pic {
-    border-color: #00ff88;
-    transform: scale(1.05);
-    box-shadow: 0 6px 12px rgba(0, 255, 136, 0.3);
+  border-color: #00ff88;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 255, 136, 0.3);
 }
 
 /* Add status indicator */
 .profile-pic-container {
-    position: relative;
-    display: inline-block;
+  position: relative;
+  display: inline-block;
 }
 
 .status-indicator {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: #00ff88;
-    border: 2px solid #0b280f;
-    box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.3);
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #00ff88;
+  border: 2px solid #0b280f;
+  box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.3);
 }
 
 /* Improved Text Section */
 .profile-texts {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
 }
 
 /* Main Profile Name */
 .profile-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: #ffffff;
-    letter-spacing: 0.3px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Role Badge */
 .profile-role {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #00ff88;
-    background: rgba(0, 255, 136, 0.1);
-    padding: 3px 10px;
-    border-radius: 12px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    border: 1px solid rgba(0, 255, 136, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 255, 136, 0.2);
 }
 
 /* Additional Info (Optional) */
 .profile-extra {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 2px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
 }
 
 /* Cheveron indicator for clickable profile */
 .profile-action {
-    margin-left: auto;
-    color: rgba(255, 255, 255, 0.5);
-    transition: all 0.3s ease;
-    opacity: 0;
-    transform: translateX(-5px);
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateX(-5px);
 }
 
 .profile-info:hover .profile-action {
-    opacity: 1;
-    transform: translateX(0);
-    color: #00ff88;
+  opacity: 1;
+  transform: translateX(0);
+  color: #00ff88;
 }
 
 /* Remove all link states */
@@ -462,26 +456,27 @@ html, body {
 .profile-btn:active,
 .profile-btn:focus,
 .profile-btn:hover {
-    text-decoration: none;
-    color: inherit;
-    outline: none;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
 }
 
 /* Animation for profile load */
 @keyframes profileSlideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .profile-section {
-    animation: profileSlideIn 0.5s ease-out;
+  animation: profileSlideIn 0.5s ease-out;
 }
+
 /* Logout Button */
 .logout-btn {
   display: flex;
@@ -520,8 +515,8 @@ html, body {
 /* Topbar */
 .topbar {
   height: 70px;
-  background: linear-gradient(135deg, #0b280f 0%, #24632c 50%, #0b280f 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+ background: linear-gradient( #0b3a106c 0%, #0f5e19bb 100%);
+ 
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -600,83 +595,13 @@ html, body {
   flex: 1;
   overflow: auto;
   background: #1a1a1a;
-  background-image: url('/Frontend/IMAGES/background.png');
+  background-image: url('/Frontend/IMAGES/background.jpg');
   background-size: cover;
   background-position: center;
   height: 100vh;
 }
 
-
-               
-       
-/* ===== POPUP/MODAL STYLES ===== */
-.popup {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(8px);
-  z-index: 120000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.1s ease;
-}
-
-.popup.show,
-.popup.force-show {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.popup.show .popup-content,
-.popup.force-show .popup-content {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) scale(1) !important;
-  pointer-events: auto !important;
-}
-
-.popup-content {
-  width: 420px;
-  max-width: calc(100% - 40px);
-  padding: 40px 35px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #26532b 0%, #55b960 100%) !important;
-  color: #ffffff !important;
-  text-align: center;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
-  position: relative;
-  overflow: hidden;
-  transform: scale(0.9);
-  transition: transform 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 300px;
-  z-index: 120001;
-}
-
-.popup.show .popup-content {
-  transform: scale(1);
-}
-
-/* Popup Pattern Overlay */
-.popup-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-/* Popup Content Inner */
-/* ===== POPUP/MODAL STYLES ===== */
+/* ===== UNIFIED POPUP/MODAL STYLES ===== */
 .popup-overlay {
   position: fixed;
   inset: 0;
@@ -688,48 +613,34 @@ html, body {
   z-index: 120000;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.1s ease;
+  transition: opacity 0.3s ease;
 }
 
-.popup-overlay.show,
-.popup-overlay.force-show {
+.popup-overlay.show {
   opacity: 1;
   pointer-events: auto;
 }
 
-.popup-overlay.show .popup-content,
-.popup-overlay.force-show .popup-content {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) scale(1) !important;
-  pointer-events: auto !important;
-}
-
+/* Unified Popup Content */
 .popup-content {
+  background: linear-gradient(30deg, #26532B 0%, #55B960 100%);
+  padding: 28px 32px;
   width: 420px;
-  max-width: calc(100% - 40px);
-  padding: 40px 35px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #26532b 0%, #55b960 100%) !important;
-  color: #ffffff !important;
+  max-width: 90vw;
+  border-radius: 18px;
   text-align: center;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
   position: relative;
   overflow: hidden;
-  transform: scale(0.9);
-  transition: transform 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 300px;
-  z-index: 120001;
-  /* ✅ ADDED: Ensure visibility */
-  opacity: 1;
-  visibility: visible;
+  color: #ffffff;
 }
 
 .popup-overlay.show .popup-content {
+  opacity: 1;
+  visibility: visible;
   transform: scale(1);
+  pointer-events: auto;
 }
 
 /* Popup Pattern Overlay */
@@ -753,69 +664,13 @@ html, body {
   justify-content: center;
   flex: 1;
   gap: 8px;
+  position: relative;
+  z-index: 1;
 }
 
+/* Success Icon */
 .success-icon {
   margin-bottom: 20px;
-}
-
-/* ===== LOGOUT POPUP STYLES - FIXED ===== */
-#logoutPopup {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(8px);
-  z-index: 120000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-#logoutPopup.show {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-#logoutPopup .popup-content {
-  width: 420px;
-  max-width: calc(100% - 40px);
-  padding: 40px 35px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #26532b 0%, #55b960 100%);
-  color: #ffffff;
-  text-align: center;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  position: relative;
-  overflow: hidden;
-  transform: scale(0.9);
-  transition: transform 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 300px;
-  z-index: 120001;
-  opacity: 1;
-  visibility: visible;
-}
-
-#logoutPopup.show .popup-content {
-  transform: scale(1);
-}
-
-/* Popup Pattern Overlay */
-#logoutPopup .popup-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
-  pointer-events: none;
 }
 
 /* Logout Popup Specific Styles */
@@ -844,54 +699,38 @@ html, body {
   font-weight: 400;
 }
 
-.logout-actions {
+/* Popup Actions - Unified for all popups */
+.popup-actions {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   justify-content: center;
-  margin-top: auto;
-  padding-top: 20px;
+  margin-top: 20px;
 }
 
-.confirm-logout,
-.cancel-logout {
+.popup-btn {
   font-family: "Roboto", sans-serif;
   font-size: 15px;
   font-weight: 500;
-  padding: 12px 35px;
-  border-radius: 25px;
+  padding: 11px 28px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.3s ease;
   border: none;
   min-width: 120px;
-  position: relative;
-  overflow: hidden;
 }
 
-.confirm-logout {
+/* Primary/Confirm Button */
+.popup-btn.primary {
   background: linear-gradient(135deg, #3fc26b, #1fa24a);
   color: #fff;
-  border: 1px solid rgba(51, 141, 26, 0.4);
-  box-shadow: 0 4px 15px rgba(31, 162, 74, 0.3);
 }
 
-.confirm-logout:hover {
-  background: linear-gradient(135deg, #4fdc7d, #22b554);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(31, 162, 74, 0.4);
-}
-
-.cancel-logout {
+/* Secondary/Cancel Button */
+.popup-btn.secondary {
   background: rgba(255, 255, 255, 0.15);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(10px);
 }
 
-.cancel-logout:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
-}
+
 
 /* ===== SCROLLBAR STYLING ===== */
 ::-webkit-scrollbar {
@@ -904,18 +743,15 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(7, 190, 68, 0.966);
   border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
 }
 
 /* ===== ANIMATIONS ===== */
 .fa-spin {
   animation: fa-spin 0.4s infinite linear;
 }
+
 
 @keyframes fa-spin {
   0% {
@@ -926,77 +762,190 @@ html, body {
   }
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
-@media (max-width: 768px) {
-  .menu-toggle {
-    display: block;
-  }
-  
-  .sidebar {
-    position: fixed;
-    left: -280px;
-    height: 100vh;
-  }
-  
-  .sidebar.active {
-    left: 0;
-  }
-  
-  .welcome-title {
-    font-size: 2.5rem;
-  }
-  
-  .welcome-subtitle {
-    font-size: 1.4rem;
-  }
+
+
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+    padding: 15px;
+    /* border-top: 1px solid rgba(255, 255, 255, 0.1); REMOVED THIS LINE */
 }
 
-@media (max-width: 460px) {
-  .popup-content {
-    width: 90%;
-    padding: 30px 25px;
-    border-radius: 20px;
-    min-height: 280px;
-  }
+/* Base button style */
+.logout-actions button {
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
 
-  .logout-actions {
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 15px;
-  }
-
-  .confirm-logout,
-  .cancel-logout {
+/* Button hover effects */
+.logout-actions button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
     width: 100%;
-    padding: 14px 35px;
-  }
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s ease;
 }
 
-@media (max-width: 480px) {
-  .profile-section {
-    padding: 10px 12px;
-  }
-
-  .profile-info {
-    gap: 10px;
-    padding: 10px;
-  }
-
-  .profile-pic {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .welcome-section {
-    padding: 20px 15px;
-  }
-  
-  .welcome-title {
-    font-size: 2rem;
-  }
-  
-  .welcome-subtitle {
-    font-size: 1.2rem;
-  }
+.logout-actions button:hover::before {
+    left: 100%;
 }
 
+/* Confirm button */
+.confirm-logout {
+    background: linear-gradient(135deg, #00cc66, #00ff80);
+    color: #ffffff;
+    border: 2px solid #00ff80;
+    box-shadow: 0 4px 15px rgba(0, 255, 128, 0.3);
+}
+
+.confirm-logout:hover {
+    background: linear-gradient(135deg, #00b359, #00cc66);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 128, 0.4);
+}
+
+.confirm-logout:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 255, 128, 0.3);
+}
+
+/* Cancel button */
+.cancel-logout {
+    background: linear-gradient(135deg, #95a5a6, #bdc3c7);
+    color: #2c3e50;
+    border: 2px solid #95a5a6;
+    box-shadow: 0 4px 15px rgba(189, 195, 199, 0.3);
+}
+
+.cancel-logout:hover {
+    background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(189, 195, 199, 0.4);
+}
+
+.cancel-logout:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(189, 195, 199, 0.3);
+}
+
+/* Icon styling */
+.logout-actions button i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.confirm-logout:hover i {
+    transform: translateX(3px);
+}
+
+.cancel-logout:hover i {
+    transform: translateX(-3px);
+}
+
+
+
+/* For dark theme compatibility */
+.dark-theme .cancel-logout {
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    color: #ecf0f1;
+    border-color: #34495e;
+}
+
+.dark-theme .cancel-logout:hover {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: #ffffff;
+}
+
+/* Animation for button entrance */
+@keyframes buttonEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logout-actions button {
+    animation: buttonEntrance 0.4s ease-out forwards;
+}
+
+.logout-actions .confirm-logout {
+    animation-delay: 0.1s;
+}
+
+.logout-actions .cancel-logout {
+    animation-delay: 0.2s;
+}
+
+/* Ripple effect on click */
+.logout-actions button .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Loading spinner for async operations */
+.logout-actions button.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.logout-actions button.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.confirm-logout.loading::after {
+    border-top-color: #ffffff;
+}
+
+.cancel-logout.loading::after {
+    border-top-color: #2c3e50;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

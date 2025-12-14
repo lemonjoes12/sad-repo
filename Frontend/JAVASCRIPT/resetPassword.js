@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('Passwords do not match');
         return;
       }
-       axios.post("http://localhost:8080/api/auth/resetPassword",{
+       axios.post("http://192.168.100.4:8080/api/auth/resetPassword",{
         code: verification,
         newPassword: newPass,
         confirmPassword: confirmPass

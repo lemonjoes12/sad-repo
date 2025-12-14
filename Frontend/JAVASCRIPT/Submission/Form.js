@@ -1,9 +1,11 @@
-// Frontend/JAVASCRIPT/Submission/applicationDevelopment.js
+// Add this at the top of your file
+const API_BASE_URL = window.location.origin.replace(/:\d+$/, ':8080') || 'http://localhost:8080';
 
 class CapstoneSubmissionForm {
     constructor() {
         this.memberCount = 0;
         this.selectedPictures = [];
+        this.selectedFiles = [];
         this.qrCodeInstance = null;
         this.lastSubmittedProjectData = null;
         this.originalSubmitBtnState = null;
@@ -87,34 +89,41 @@ class CapstoneSubmissionForm {
     setActiveCategory(category, buttons, displayElement, inputElement) {
         // Remove active class from all buttons
         buttons.forEach(btn => btn.classList.remove('active'));
-        
+
         // Add active class to clicked button
         const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('data-category') === category);
         if (activeBtn) {
             activeBtn.classList.add('active');
         }
 
-        // Update display text based on category
+        // Update display text - FIXED: Match your HTML categories
         const categoryDisplayMap = {
             'applicationDevelopment': 'Application Development',
-            'internetOfThings': 'Internet of Things',
+            'webApplication': 'Web App Development',
             'gameDevelopment': 'Game Development',
-            'webApplication': 'Web Application'
+            'internetOfThings': 'Internet of Things'
         };
-
+        
         if (displayElement) {
             displayElement.textContent = categoryDisplayMap[category] || 'Select a category above';
         }
 
-        // Update hidden input value
+        // Map category to numeric ID for backend - FIXED: Correct IDs
+        const categoryIdMap = {
+            'applicationDevelopment': 1,
+            'webApplication': 2,
+            'gameDevelopment': 3,
+            'internetOfThings': 4
+        };
+        
         if (inputElement) {
-            inputElement.value = category;
+            inputElement.value = categoryIdMap[category] || "";
         }
 
-        this.currentCategory = category;
-        console.log(`✅ Category switched to: ${category}`);
+        this.currentCategory = inputElement.value; // store numeric ID
+        console.log(`✅ Category switched to: ${categoryDisplayMap[category]} (ID: ${inputElement.value})`);
     }
-
+    
     // ===== MEMBER MANAGEMENT =====
     initializeMembersTable() {
         // Initialize members table body
@@ -279,8 +288,11 @@ class CapstoneSubmissionForm {
         });
 
         freshUploadInput.addEventListener("change", (e) => {
-            const file = e.target.files?.[0];
-            if (file) {
+            const files = Array.from(e.target.files || []);
+            this.selectedFiles = files; // Store files for submission
+            
+            if (files.length > 0) {
+                const file = files[0];
                 const fileSize = (file.size / (1024 * 1024)).toFixed(2);
                 if (fileStatus) {
                     fileStatus.textContent = `${file.name} (${fileSize} MB)`;
@@ -291,6 +303,7 @@ class CapstoneSubmissionForm {
                 
                 console.log(`✅ PDF file selected: ${file.name}`);
             } else {
+                this.selectedFiles = [];
                 if (fileStatus) {
                     fileStatus.textContent = "No file chosen";
                     fileStatus.style.color = "rgba(255,255,255,0.8)";
@@ -333,41 +346,43 @@ class CapstoneSubmissionForm {
             freshPictureInput.click();
         });
 
-       freshPictureInput.addEventListener("change", (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) {
-        console.log("No files selected");
-        return;
-    }
+        freshPictureInput.addEventListener("change", (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) {
+                console.log("No files selected");
+                return;
+            }
 
-    // Calculate remaining slots
-    const maxPictures = 5;
-    const remainingSlots = maxPictures - this.selectedPictures.length;
+            // Calculate remaining slots
+            const maxPictures = 5;
+            const remainingSlots = maxPictures - this.selectedPictures.length;
 
-    if (remainingSlots <= 0) {
-        alert(`You can only upload up to ${maxPictures} pictures.`);
-        return;
-    }
+            if (remainingSlots <= 0) {
+                alert(`You can only upload up to ${maxPictures} pictures.`);
+                return;
+            }
 
-    // Validate file types
-    const validFiles = files.filter(file => file.type.startsWith('image/'));
+            // Validate file types
+            const validFiles = files.filter(file => {
+                const isValid = file.type.startsWith('image/');
+                if (!isValid) {
+                    console.warn(`Skipped non-image file: ${file.name}`);
+                }
+                return isValid;
+            });
 
-    if (validFiles.length !== files.length) {
-        console.warn("Some files were not images and were skipped");
-    }
+            // Only add files that fit in remaining slots
+            const filesToAdd = validFiles.slice(0, remainingSlots);
+            if (filesToAdd.length < validFiles.length) {
+                alert(`Only ${remainingSlots} more picture(s) allowed. Some files were skipped.`);
+            }
 
-    // Only add files that fit in remaining slots
-    const filesToAdd = validFiles.slice(0, remainingSlots);
-    if (filesToAdd.length < validFiles.length) {
-        alert(`Only ${remainingSlots} more picture(s) allowed.`);
-    }
+            // Add valid files to selected pictures
+            this.selectedPictures = this.selectedPictures.concat(filesToAdd);
+            this.updatePictureUI(minPictures);
 
-    // Add valid files to selected pictures
-    this.selectedPictures = this.selectedPictures.concat(filesToAdd);
-    this.updatePictureUI(maxPictures);
-
-    console.log(`✅ Added ${filesToAdd.length} valid picture(s), total: ${this.selectedPictures.length}`);
-});
+            console.log(`✅ Added ${filesToAdd.length} valid picture(s), total: ${this.selectedPictures.length}`);
+        });
 
         // Initialize empty preview
         this.updatePictureUI(minPictures);
@@ -380,7 +395,7 @@ class CapstoneSubmissionForm {
         const pictureStatus = uploadPicturesBtn?.querySelector(".picture-status");
         const picturesBtnText = uploadPicturesBtn?.querySelector(".btn-text");
 
-        // Clear existing preview and remove event listeners
+        // Clear existing preview
         if (picturesPreview) {
             picturesPreview.innerHTML = "";
         }
@@ -608,40 +623,132 @@ class CapstoneSubmissionForm {
         // Close the submit confirmation popup
         this.closeSubmitPopup();
         
-        // Simulate form submission (replace with actual API call if needed)
-        const submissionSuccessful = await this.simulateFormSubmission();
+        // Show loading state
+        this.updateSubmitButtonToLoading();
         
-        if (submissionSuccessful) {
-            // Generate project data
-            const projectData = this.generateProjectData();
-            this.lastSubmittedProjectData = projectData;
-            
-            console.log("📊 Project data generated:", projectData);
-            
-            // Update submit button to show success
+        // Submit form and get response
+        const response = await this.submitFormData();
+        
+        if(response && response.success) {
+            console.log("✅ Form submitted successfully", response);
+
             this.updateSubmitButtonToSuccess();
+
+            // Get QR code from response
+            const qrBase64 = response.qrCodeBase64 || response.data?.qrCodeBase64;
             
-            // Directly generate and show QR code
-            await this.generateQRCode(projectData);
-            
-            console.log("✅ QR code generated directly after submission");
+            if (qrBase64) {
+                this.openQRPopup(qrBase64);
+                console.log("✅ QR code displayed directly after submission");
+            } else {
+                console.warn("No QR code in response");
+                this.showValidationError("Submission successful but no QR code received.");
+            }
         } else {
-            this.showValidationError("Form submission failed. Please try again.");
+            const errorMsg = response?.message || "Form submission failed. Please try again.";
+            this.showValidationError(errorMsg);
+            this.resetSubmitButton();
         }
     }
 
-    simulateFormSubmission() {
-        return new Promise((resolve) => {
-            console.log("📝 Simulating form submission...");
+    async submitFormData() {
+        // Validate form before submission
+        const validationResult = this.validateFormBeforeSubmit();
+        if (!validationResult.isValid) {
+            this.showValidationError(validationResult.message);
+            this.highlightInvalidFields(validationResult.invalidFields);
+            return { success: false, message: validationResult.message };
+        }
+
+        try {
+            const projectData = this.generateProjectData();
             
-            // Simulate API call delay
-            setTimeout(() => {
-                // In real implementation, this would be an actual API call
-                // For demo purposes, we'll assume success
-                console.log("✅ Form submission successful!");
-                resolve(true);
-            }, 500);
-        });
+            // Validate required data
+            if (!projectData.categoryId || isNaN(projectData.categoryId)) {
+                throw new Error("Invalid category. Please select a valid category.");
+            }
+            
+            if (!projectData.year || isNaN(projectData.year)) {
+                throw new Error("Invalid year. Please enter a valid academic year.");
+            }
+
+            const formData = new FormData();
+
+            // Append project data as JSON
+            formData.append(
+                "capstoneRequest",
+                new Blob([JSON.stringify(projectData)], { type: "application/json" })
+            );
+
+            // Append pictures
+            this.selectedPictures.forEach((picture, index) => {
+                formData.append("pictures", picture);
+            });
+
+            // Append files (PDF, etc.)
+            this.selectedFiles.forEach((file, index) => {
+                formData.append("files", file);
+            });
+
+            console.log("📤 Submitting form data...", {
+                projectData,
+                pictureCount: this.selectedPictures.length,
+                fileCount: this.selectedFiles.length
+            });
+
+            // Use relative URL or construct from current origin
+            const API_URL = `${API_BASE_URL}/api/capstone/submitCapstone`;
+            
+            const response = await axios.post(API_URL, formData, {
+                withCredentials: true,
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                    "Accept": "application/json"
+                },
+                timeout: 30000 // 30 second timeout
+            });
+
+            console.log("✅ API Success:", response.data);
+            
+            return {
+                success: true,
+                ...response.data
+            };
+
+        } catch (error) {
+            console.error("❌ API Error:", error);
+            
+            let errorMessage = "Submission failed. Please try again.";
+            
+            if (error.response) {
+                // Server responded with error
+                errorMessage = error.response.data?.message || 
+                             `Server error: ${error.response.status}`;
+                console.error("Server response:", error.response.data);
+            } else if (error.request) {
+                // No response received
+                errorMessage = "No response from server. Check your connection.";
+            } else {
+                // Error in request setup
+                errorMessage = error.message;
+            }
+            
+            return {
+                success: false,
+                message: errorMessage
+            };
+        }
+    }
+
+    updateSubmitButtonToLoading() {
+        const submitProjectBtn = document.getElementById("btnSubmitProject");
+        if (submitProjectBtn) {
+            submitProjectBtn.innerHTML = `
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Submitting...</span>
+            `;
+            submitProjectBtn.disabled = true;
+        }
     }
 
     updateSubmitButtonToSuccess() {
@@ -753,11 +860,25 @@ class CapstoneSubmissionForm {
             field.parentNode?.appendChild(errorElement);
             return false;
         }
+        
+        // Special validation for year field
+        if (field.id === "projYear") {
+            const yearNum = parseInt(value);
+            if (isNaN(yearNum) || yearNum < 2000 || yearNum > new Date().getFullYear() + 5) {
+                field.classList.add("error-field");
+                const errorElement = document.createElement("div");
+                errorElement.className = "field-error";
+                errorElement.innerHTML = `<i class="fas fa-exclamation-circle"></i> Please enter a valid academic year (2000-${new Date().getFullYear() + 5})`;
+                field.parentNode?.appendChild(errorElement);
+                return false;
+            }
+        }
+        
         return true;
     }
 
     validateTeamMembers() {
-        const teamMembers = document.querySelectorAll("#membersTableBody tr");
+        const teamMembers = document.querySelectorAll("#membersTableBody tr.member-row");
         const teamMembersSection = document.querySelector(".group-members-columns");
         if (!teamMembersSection) return teamMembers.length > 0;
         
@@ -824,14 +945,32 @@ class CapstoneSubmissionForm {
         console.log("📋 Submit popup closed");
     }
 
-    openQRPopup() {
+    openQRPopup(qrBase64) {
+        const qrBox = document.getElementById("qrCodeBox");
+        if (!qrBox) return;
+
+        // Clear previous QR if any
+        qrBox.innerHTML = "";
+
+        // Create <img> and set src as data URI
+        const img = document.createElement("img");
+        img.src = qrBase64.startsWith("data:image") ? qrBase64 : `data:image/png;base64,${qrBase64}`;
+        img.alt = "QR Code for Capstone Project";
+        img.style.width = "400px";
+        img.style.height = "400px";
+        img.style.maxWidth = "100%";
+        img.style.border = "10px solid white";
+        img.style.borderRadius = "10px";
+
+        qrBox.appendChild(img);
+
+        // Show the popup
         const qrPopup = document.getElementById("popQrCode");
-        if (!qrPopup) return;
-        qrPopup.classList.add("show");
-        qrPopup.setAttribute("aria-hidden", "false");
-        this.enableFocusTrapFor(qrPopup);
-        
-        console.log("🔷 QR popup opened");
+        if (qrPopup) {
+            qrPopup.classList.add("show");
+            qrPopup.setAttribute("aria-hidden", "false");
+            console.log("🔷 QR popup opened with image");
+        }
     }
 
     closeQRPopup() {
@@ -865,22 +1004,25 @@ class CapstoneSubmissionForm {
         const abstract = document.getElementById("projAbstract")?.value.trim() || "";
         const status = document.getElementById("projectStatus")?.value || "";
         const category = this.currentCategory || "";
-        const teamMembers = document.querySelectorAll("#membersTableBody tr");
+        const teamMembers = document.querySelectorAll("#membersTableBody tr.member-row");
         const picturesSection = document.querySelector('.pictures-section');
         const minPictures = picturesSection ? parseInt(picturesSection.getAttribute('data-min-pictures')) || 5 : 5;
         const pictureCount = this.selectedPictures.length;
+        const fileCount = this.selectedFiles.length;
         
         const invalidFields = [];
         
         if (!professor) invalidFields.push({ field: "projProfessor", message: "Professor is required" });
         if (!title) invalidFields.push({ field: "projTitle", message: "Project Title is required" });
         if (!year) invalidFields.push({ field: "projYear", message: "Academic Year is required" });
+        if (year && (isNaN(parseInt(year)) || parseInt(year) < 2000)) invalidFields.push({ field: "projYear", message: "Please enter a valid year (2000 or later)" });
         if (!abstract) invalidFields.push({ field: "projAbstract", message: "Abstract is required" });
         if (!status) invalidFields.push({ field: "projectStatus", message: "Project Status is required" });
         if (!category) invalidFields.push({ field: "category", message: "Please select a project category" });
         if (abstract && abstract.length > 500) invalidFields.push({ field: "projAbstract", message: "Abstract must be 500 characters or less" });
         if (teamMembers.length === 0) invalidFields.push({ field: "team-members", message: "At least one team member is required" });
-        if (pictureCount < minPictures) invalidFields.push({ field: "pictures", message: `Minimum ${minPictures} project pictures are required` });
+        if (pictureCount < minPictures) invalidFields.push({ field: "pictures", message: `Minimum ${minPictures} project pictures are required (you have ${pictureCount})` });
+        if (fileCount === 0) invalidFields.push({ field: "files", message: "Please upload a PDF file" });
         
         return {
             isValid: invalidFields.length === 0,
@@ -913,6 +1055,13 @@ class CapstoneSubmissionForm {
                 case "pictures":
                     this.updatePictureValidationMessage();
                     break;
+                case "files": {
+                    const uploadBtn = document.querySelector(".upload-btn");
+                    if (uploadBtn) {
+                        uploadBtn.classList.add("error-field");
+                    }
+                    break;
+                }
             }
         });
     }
@@ -959,46 +1108,6 @@ class CapstoneSubmissionForm {
         });
     }
 
-    async generateQRCode(projectData = null) {
-        const qrCodeDisplay = document.getElementById("qrCodeBox");
-        if (!qrCodeDisplay) {
-            console.error("❌ QR display element not found");
-            return;
-        }
-
-        try {
-            await this.ensureQRCodeLibLoaded();
-        } catch (err) {
-            this.showValidationError("Unable to load QR generator. Please check your connection.");
-            console.error("❌ QR library load failed:", err);
-            return;
-        }
-
-        qrCodeDisplay.innerHTML = '<div class="qr-loading">Generating QR Code...</div>';
-        
-        try {
-            const projectDataToUse = projectData || this.generateProjectData();
-            const qrUrl = this.generateAccessibleURL(projectDataToUse);
-
-            qrCodeDisplay.innerHTML = "";
-            this.qrCodeInstance = new window.QRCode(qrCodeDisplay, {
-                text: qrUrl,
-                width: 350,
-                height: 350,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: window.QRCode.CorrectLevel?.Q ?? 3,
-                margin: 8
-            });
-
-            this.openQRPopup();
-            console.log("🔷 QR Code generated successfully");
-        } catch (err) {
-            qrCodeDisplay.innerHTML = '<div class="qr-error">Error generating QR Code.</div>';
-            console.error("❌ QR generation error:", err);
-        }
-    }
-
     async downloadQRCode() {
         const container = document.getElementById("qrCodeBox");
         if (!container) {
@@ -1009,19 +1118,19 @@ class CapstoneSubmissionForm {
         const canvas = container.querySelector("canvas");
         const img = container.querySelector("img");
 
-        if (canvas) {
+        if (img) {
             const link = document.createElement("a");
             link.download = "capstone-project-qr.png";
-            link.href = canvas.toDataURL("image/png");
+            link.href = img.src;
             link.click();
             console.log("📥 QR Code downloaded");
             return;
         }
 
-        if (img) {
+        if (canvas) {
             const link = document.createElement("a");
             link.download = "capstone-project-qr.png";
-            link.href = img.src;
+            link.href = canvas.toDataURL("image/png");
             link.click();
             console.log("📥 QR Code downloaded");
             return;
@@ -1058,10 +1167,13 @@ class CapstoneSubmissionForm {
 
     showValidationError(message) {
         const validationPopup = document.getElementById("popValidation");
-        if (validationPopup && validationPopup.querySelector("#validationMessage")) {
-            validationPopup.querySelector("#validationMessage").textContent = message;
+        const validationMessage = document.getElementById("validationMessage");
+        
+        if (validationPopup && validationMessage) {
+            validationMessage.textContent = message;
             validationPopup.classList.add("show");
             validationPopup.setAttribute("aria-hidden", "false");
+            this.enableFocusTrapFor(validationPopup);
         } else {
             alert(message);
         }
@@ -1087,18 +1199,21 @@ class CapstoneSubmissionForm {
         });
         
         // Clear members table
-        if (this.membersTableBody) this.membersTableBody.innerHTML = `
-            <tr class="no-members">
-                <td colspan="5">
-                    <i class="fas fa-users"></i>
-                    <p>No members added yet</p>
-                </td>
-            </tr>
-        `;
+        if (this.membersTableBody) {
+            this.membersTableBody.innerHTML = `
+                <tr class="no-members">
+                    <td colspan="5">
+                        <i class="fas fa-users"></i>
+                        <p>No members added yet</p>
+                    </td>
+                </tr>
+            `;
+        }
         this.memberCount = 0;
         this.updateMemberCountDisplay();
         
         // Reset file upload
+        this.selectedFiles = [];
         const fileStatus = document.querySelector(".file-status");
         const pdfBtnText = document.querySelector(".upload-btn .btn-text");
         const uploadBtn = document.querySelector(".upload-btn");
@@ -1136,7 +1251,7 @@ class CapstoneSubmissionForm {
             this.updatePictureUI(minPictures);
         }
         
-        // Reset category
+        // Reset category to default
         const categoryButtons = document.querySelectorAll('.category-btn');
         const selectedCategorySpan = document.getElementById('selectedCategory');
         const categoryInput = document.getElementById('projectCategory');
@@ -1150,15 +1265,19 @@ class CapstoneSubmissionForm {
     }
 
     generateProjectData() {
-        const title = document.getElementById("projTitle")?.value || "Untitled";
-        const professor = document.getElementById("projProfessor")?.value || "Unknown";
-        const year = Number(document.getElementById("projYear")?.value) || new Date().getFullYear();
-        const abstract = document.getElementById("projAbstract")?.value || "No abstract";
+        const title = document.getElementById("projTitle")?.value.trim() || "";
+        const professor = document.getElementById("projProfessor")?.value.trim() || "";
+        const yearInput = document.getElementById("projYear")?.value.trim() || "";
+        const year = yearInput ? parseInt(yearInput) : new Date().getFullYear();
+        const abstract = document.getElementById("projAbstract")?.value.trim() || "";
         const status = document.getElementById("projectStatus")?.value || "PENDING";
-        const category = this.currentCategory || "applicationDevelopment";
-
+        
+        // Get category ID from the hidden input
+        const categoryId = parseInt(document.getElementById("projectCategory")?.value || "1");
+        
+        // Collect team members
         const students = [];
-        const rows = document.querySelectorAll("#membersTableBody tr");
+        const rows = document.querySelectorAll("#membersTableBody tr.member-row");
         rows.forEach((row) => {
             const cells = row.querySelectorAll("td");
             if (cells.length >= 4) {
@@ -1176,26 +1295,9 @@ class CapstoneSubmissionForm {
             abstractDescription: abstract,
             professor,
             capstoneStatus: status,
-            category: category,
+            categoryId,
             students
         };
-    }
-
-    generateAccessibleURL(projectData) {
-        const ip = "192.168.100.58";
-        const port = "5501";
-        const compressed = {
-            t: projectData.title?.slice(0, 100),
-            p: projectData.professor?.slice(0, 50),
-            y: projectData.year,
-            a: projectData.abstractDescription?.slice(0, 300),
-            s: projectData.capstoneStatus,
-            c: projectData.category,
-            m: projectData.students,
-            id: projectData.id
-        };
-        const encoded = encodeURIComponent(JSON.stringify(compressed));
-        return `http://${ip}:${port}/Frontend/HTML/DisplayQrCode.html?data=${encoded}`;
     }
 
     // ===== FOCUS TRAP MANAGEMENT =====

@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formData.append("profilePicture", editPhoto.files[0]);
     }
 
-    axios.post("http://localhost:8080/api/auth/change-profile", formData, {
+    axios.post("http://192.168.100.4:8080/api/auth/change-profile", formData, {
         headers: { "Content-Type": "multipart/form-data" },
         withCredentials: true // if using session
     })

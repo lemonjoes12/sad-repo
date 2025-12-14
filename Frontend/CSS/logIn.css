@@ -1,100 +1,89 @@
-
 input::-webkit-textfield-decoration-container,
 input::-ms-reveal,
 input::-ms-clear {
   display: none !important;
-
 }
 
-
-
-
 /* Reset / base */
-
 * { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-  background: url(/Frontend/IMAGES/background.png) no-repeat center center/cover;
+  background: url(/Frontend/IMAGES/background.jpg) no-repeat center center/cover;
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  
-
 }
 
-
-/* container */
+/* container - Increased size for a bigger overall login area */
 .container {
   position: relative;
-    background: rgba(0, 0, 0, 0.644);
+  background: rgba(0, 0, 0, 0.644);
   border-radius: 24px;
-   border: 1px solid #858484;
+  border: 1px solid #858484;
   backdrop-filter: blur(6px);
   box-shadow: 0 0 20px rgba(0,0,0,0.45);
-  width: 900px;
+  width: 1100px; /* Increased from 900px */
   max-width: 96%;
-  height: 520px;
+  height: 650px; /* Increased from 520px */
   display: flex;
   align-items: stretch;
   justify-content: space-between;
   overflow: hidden;
-  
-
-
-
-  
 }
 
-/* Left panel / login */
+/* Left panel / login - Adjusted flex to make it relatively larger */
 .login-box {
-  flex: 1 1 60%;
-  padding: 38px 44px;
+  flex: 1 1 70%; /* Increased from 60% to give more space to login */
+  padding: 50px 60px; /* Increased padding for more breathing room */
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* mga elemento sa taas */
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 15px; /* Slightly increased gap */
   min-width: 0;
 }
 
-/* logo and title */
+/* logo and title - Slightly larger logo */
 #logopic { 
-  width: 100px; 
+  width: 120px; /* Increased from 100px */
   height: auto; 
-  margin-top: 6px;
+  margin-top: 10px; /* Adjusted margin */
   position: inherit;
- }
-
-.login-box .title-container { margin-top: px; }
-.login-box h2 {
-  margin: 8px 0 18px;
-  color: #f3f3f3;
-  font-weight: 600;
-  letter-spacing: 0.2px; 
 }
 
-/* Field: underlined input with floating label */
+.login-box .title-container { margin-top: 0; }
+.login-box h2 {
+  margin: 10px 0 20px; /* Adjusted margins */
+  color: #f3f3f3;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  font-size: 30px; /* Increased font size for bigger title */
+
+
+}
+
+/* Field: underlined input with floating label - Wider fields */
 .field {
   position: relative;
-  width: 300px;
+  width: 400px; /* Increased from 300px */
   max-width: calc(100% - 40px);
-  margin: 10px auto;
+  margin: 15px auto; /* Increased margin */
   font-family: inherit;
 }
 
-/* input style: only underline */
+/* input style: only underline - Larger padding and font */
 .field input {
   width: 100%;
-  padding: 16px 40px 8px 6px; /* dagdag top padding para hindi madapuan ng label */
+  padding: 20px 50px 10px 8px; /* Increased padding */
   background: transparent;
   border: 0;
   border-bottom: 2px solid rgba(255,255,255,0.18);
   color: #fff;
   outline: none;
-  font-size: 14px;
+  font-size: 16px; /* Increased font size */
   transition: border-color 0.18s, box-shadow 0.18s, transform 0.16s;
   position: relative;
   z-index: 1;
@@ -106,55 +95,54 @@ body {
   box-shadow: 0 2px 0 rgba(31,162,74,0.08);
 }
 
-/* floating label: starts over the line */
+/* floating label: starts over the line - Adjusted positioning */
 .field label {
   position: absolute;
-  left: 6px;
-  top: 12px;
+  left: 8px;
+  top: 16px; /* Adjusted top */
   pointer-events: none;
   color: rgba(255,255,255,0.75);
   transition: transform 0.16s ease, font-size 0.16s ease, color 0.16s, top 0.16s;
   background: transparent;
   padding: 0 4px;
-  font-size: 14px;
+  font-size: 16px; /* Increased font size */
   z-index: 2;
 }
 
 /* move label up when focused or filled */
 .field:focus-within label,
 .field.filled label {
-  transform: translateY(-22px);
-  font-size: 12px;
+  transform: translateY(-26px); /* Adjusted translate */
+  font-size: 14px; /* Increased small size */
   color: #bfeab0;
 }
 
-/* eye icon */
+/* eye icon - Larger icon area */
 .field .eye {
-  position: absolute; /* should already be set */
-  right: 6px;
+  position: absolute;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  width: 30px;
-  height: 30px;
-  padding: 6px;
+  width: 35px; /* Increased */
+  height: 35px; /* Increased */
+  padding: 8px;
   background: none;
   border: 0;
   cursor: pointer;
-  z-index: 999;        /* <-- important: bring it to front so clicks reach it */
-  pointer-events: auto;/* ensure clickable */
+  z-index: 999;
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .forgot-container {
-margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value to position vertically */
-  width: 65%;          /* kailangan ito para gumana ang text-align */
-  text-align: right;    /* ito ang naglalagay sa kanan */
-
+  margin-top: -30px; /* Adjusted */
+  width: 65%;
+  text-align: right;
 }
 
 .forgot-container a {
-  font-size: 10px;
+  font-size: 12px; /* Slightly larger */
   color: #ddd;
   text-decoration: none;
 }
@@ -166,46 +154,47 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 
 /* ensure SVG uses correct size */
 .field .eye svg {
-  width: 18px;
-  height: 18px;
+  width: 20px; /* Increased */
+  height: 20px; /* Increased */
   display: block;
-  stroke: #dfdfdf; /* black line */
+  stroke: #dfdfdf;
   fill: none;
 }
 
-/* links and button */
+/* links and button - Larger button */
 .links-container {
-  text-align: center;        /* Center align lahat ng links */
-  margin-top: 10px;          /* Gawing may space mula sa button */
-  font-size: 13px;           /* Mas maliit na font */
-  color: #ddd;               /* Light gray text */
-  line-height: 1.6;          /* Tamang pagitan sa lines */
+  text-align: center;
+  margin-top: 15px; /* Increased */
+  font-size: 14px; /* Larger */
+  color: #ddd;
+  line-height: 1.6;
 }
 
 .links-container a {
-  display: block;            /* Para hiwalay ang bawat link (isang linya bawat isa) */
-  color: #ccc;               /* Kulay ng text */
-  text-decoration: none;     /* Alisin ang underline */
+  display: block;
+  color: #ccc;
+  text-decoration: none;
   transition: color 0.3s;
 }
 
 .links-container a:hover {
-  color: #fff;               /* Mas maliwanag kapag naka-hover */
+  color: #fff;
   text-decoration: underline;
 }
 
 .login-box button[type="submit"],
     .login-box .continue-btn {
       display: block;
-      margin: 14px auto 0;
-      width: 160px;
+      margin: 20px auto 0; /* Increased margin */
+      width: 200px; /* Increased from 160px */
       background: linear-gradient(180deg, #3fc26b, #1fa24a);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 12px 20px; /* Increased padding */
       border-radius: 30px;
       cursor: pointer;
       font-weight: 700;
+      font-size: 16px; /* Added font size */
       box-shadow: 0 6px 14px rgba(31,162,74,0.25);
       transition: 0.3s ease;
     }
@@ -218,13 +207,12 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
       box-shadow: 0 8px 18px rgba(31,162,74,0.35);
     }
 
-
-/* Welcome panel (right) */
+/* Welcome panel (right) - Adjusted width and padding */
 .welcome-box {
   background: linear-gradient(135deg, #39b54a 0%, #0ea36b 100%);
   color: white;
-  width: 360px;
-  padding: 40px 30px;
+  width: 400px; /* Increased from 360px */
+  padding: 50px 40px; /* Increased padding */
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.25);
   display: flex;
@@ -251,7 +239,7 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
   content:'';
   position:absolute;
   left:32px;
-  top:450px;
+  top:550px; /* Adjusted for new height */
   width:50px;height:50px;border-radius:50%;
   background: rgba(255,255,255,0.06);
   transform:rotate(20deg);
@@ -260,24 +248,22 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 
 .welcome-box h1{
    margin:0;color:#fff;
-   font-size:28px;
-
+   font-size:32px; /* Increased */
   }
-.welcome-box h2{ margin:18px 0 0;color:#e8ffb0;font-weight:600;font-size:15px;line-height:1.3; }
+.welcome-box h2{ margin:20px 0 0;color:#e8ffb0;font-weight:600;font-size:16px;line-height:1.3; } /* Increased */
 
 #welcome1 {
   position: relative;
   top: 15%; 
   text-align: left; 
-  
 }
 
 #welcome-text h1 {
-  font-size: 30px; /* adjust ayon sa gusto mo */
+  font-size: 34px; /* Increased */
 }
 
-/* responsive */
-@media (max-width:900px){
+/* responsive - Adjusted for larger sizes */
+@media (max-width:1200px){ /* Changed breakpoint */
   .container { flex-direction:column; height:auto; padding:20px; width:92%; }
   .welcome-box { width:100%; margin:18px 0 0 0; border-radius:12px; }
   .login-box { width:100%; padding:18px; }
@@ -286,8 +272,6 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 
 /* small helper to visually hide default placeholders (we use placeholder="") */
 .field input::placeholder { color: transparent; }
-
-
 
 .popup {
   position: fixed;
@@ -310,9 +294,9 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 
 /* Card */
 .popup-content {
-  width: 420px;
+  width: 480px; /* Increased */
   max-width: calc(20% - 40px);
-  padding: 36px 34px;
+  padding: 40px 38px; /* Increased */
   border-radius: 26px;
   background: linear-gradient(30deg, #26532B 0%, #55B960 100%);
   color: #ffffff;
@@ -323,8 +307,8 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 }
 
 .success-icon svg {
-  width: 60px;
-  height: 60px;
+  width: 70px; /* Increased */
+  height: 70px; /* Increased */
   fill: none;
   stroke: #DFF0A8;
   stroke-width: 2;
@@ -334,16 +318,16 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 
 /* Title / subtitle */
 .success-title {
-  font-size: 25px;
-  margin: 6px 0 8px;
+  font-size: 28px; /* Increased */
+  margin: 8px 0 10px;
   color: #ffffff;
   z-index: 2;
 }
 
 .success-sub {
-  font-size: 11px;
+  font-size: 12px; /* Increased */
   color: rgba(255,255,255,0.92);
-  margin-bottom: 18px;
+  margin-bottom: 20px; /* Increased */
   z-index: 2;
 }
 
@@ -353,27 +337,20 @@ margin-top: -25px; /* mas mataas = gawing negative */       /* adjust this value
 /* Continue button */
 .success-btn {
   display: inline-block;
-  padding: 10px 40px;
+  padding: 12px 45px; /* Increased */
   border-radius: 26px;
   background: linear-gradient(180deg, #3fc26b, #1fa24a);
   color: #fff;
   border: 1px solid rgb(51, 141, 26);
   cursor: pointer;
   font-weight: 10;
- 
+  font-size: 16px; /* Added */
   transition: transform 150ms ease, background 150ms ease;
   z-index: 2;
-  margin-top: 50px;
+  margin-top: 60px; /* Increased */
 }
 
 .success-btn:hover {
   transform: translateY(-2px);
   background: rgba(60, 197, 19, 0.08);
-}
-
-/* responsive */
-@media (max-width:460px) {
-  .popup-content { width: 92%; padding: 24px; border-radius: 18px; }
-  .success-icon { width: 66px; height: 66px; }
-  .success-title { font-size: 20px; }
 }

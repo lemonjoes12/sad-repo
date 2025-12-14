@@ -87,12 +87,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
           await axios.post(
-          "http://localhost:8080/api/auth/signup",
+          "http://192.168.100.4:8080/api/auth/signup",
           adminRequest,
           { withCredentials: true }
         );
 
+        // Open success popup
         openSuccessPopup();
+
+        // Clear all text fields after success
+        form.reset();
+
+        // Optional: Reset image preview if needed
+        const preview = document.getElementById('previewImg');
+        const uploadBox = document.getElementById('uploadBox');
+        if (preview) {
+          preview.style.display = 'none';
+          preview.src = '';
+        }
+        if (uploadBox) {
+          uploadBox.classList.remove('uploaded');
+        }
 
       } catch (err) {
         console.error(err);

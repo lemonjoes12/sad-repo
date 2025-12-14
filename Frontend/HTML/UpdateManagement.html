@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Capstone Project</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/Frontend/CSS/UpdateManagement.css">
+</head>
+
+<body>
+
+<div class="content-area">
+    <div class="form-container">
+
+        <!-- BACK BUTTON -->
+        <button id="backBtn" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Management
+        </button>
+
+        <!-- HEADER -->
+        <header class="form-header">
+            <div class="header-content">
+                <h1 class="form-title">Update Capstone Project</h1>
+            </div>
+        </header>
+
+        <!-- FORM -->
+        <form id="updateForm" class="capstone-form" novalidate>
+
+            <!-- LEFT COLUMN -->
+            <section class="form-column">
+                <div class="form-group">
+                    <label for="professor">Professor <span class="required">*</span></label>
+                    <input type="text" id="professor" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectTitle">Project Title <span class="required">*</span></label>
+                    <input type="text" id="projectTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category <span class="required">*</span></label>
+                    <select id="category" required>
+                        <option value="WEB_APPLICATION">Web Application</option>
+                        <option value="MOBILE_APPLICATION">Internet Of Things</option>
+                        <option value="GAME_DEVELOPMENT">Game Development</option>
+                        <option value="IOT">Application Development</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Academic Year</label>
+                    <input type="text" id="year" placeholder="2024-2025">
+                    <p class="helper-text">Format: YYYY-YYYY</p>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN -->
+            <section class="form-column">
+                <div class="form-group">
+                    <label for="abstract">Abstract <span class="required">*</span></label>
+                    <textarea id="abstract" rows="6" required></textarea>
+                </div>
+
+                <div class="status-upload-row">
+                    <div class="form-group status-section">
+                        <label for="projectStatus">Project Status <span class="required">*</span></label>
+                        <select id="projectStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="APPROVED">APPROVED</option>
+                            <option value="FOR_DEFENSE">FOR DEFENSE</option>
+                            <option value="REJECTED">REJECTED</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GROUP MEMBERS -->
+            <section class="group-members-section">
+                <h3 id="groupHeading">Group Members</h3>
+               <div class="members-form-container">
+    <!-- Add member inputs -->
+    <div class="member-inputs">
+        <input type="text" id="memberName" placeholder="Member Name">
+        <input type="text" id="memberSection" placeholder="Course & Section">
+        <input type="email" id="memberEmail" placeholder="Email">
+        <button type="button" id="btnAddMember">Add Member</button>
+    </div>
+
+    <!-- Members Table -->
+    <table class="members-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Section</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="membersTableBody">
+            <!-- JS will populate rows here -->
+        </tbody>
+    </table>
+
+    <p id="memberCount">0 members</p>
+</div>
+
+            </section>
+
+            <!-- ACTION BUTTONS -->
+            <div class="submit-section">
+                <button type="submit" class="btn-submit-project" id="updateBtn">
+                    Update Project
+                </button>
+                <button type="button" class="btn-cancel" id="cancelBtn">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="/Frontend/JAVASCRIPT/UpdateManagement.js"></script>
+</body>

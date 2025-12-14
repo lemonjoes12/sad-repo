@@ -14,6 +14,7 @@ class DynamicContentManager {
         this.initializeProfile();
         this.initializeLogout();
     }
+// Add this method to DynamicContentManager
 
 
     loadNavigationHandlers() {
@@ -222,22 +223,90 @@ async loadSubmissionContent() {
             </div>
         `;
     }
-}
+} 
 
 
     // Function to load management content
-    loadManagementContent() {
-        const formContainer = document.getElementById('formContainer');
-        if (formContainer) {
-            formContainer.innerHTML = `
-                <div class="management-content">
-                    <h2>Management Page</h2>
-                    <p>This is the management page content.</p>
-                    <p>Add your management features here.</p>
-                </div>
-            `;
+       // Function to load management content
+      // ✅ UPDATED: Function to load management content dynamically
+// ✅ UPDATED: Function to load management content dynamically
+// ================================
+// MANAGEMENT PAGE LOADER
+// ================================
+async loadManagementContent() {
+    const formContainer = document.getElementById('formContainer');
+    if (!formContainer) return;
+
+    try {
+        // Loading State
+        formContainer.innerHTML = `
+            <div class="loading-management">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading Management Page...</p>
+            </div>
+        `;
+
+        console.log('🔍 Fetching Management HTML...');
+
+        // 1️⃣ Load HTML
+        const htmlResponse = await fetch('/Frontend/HTML/Management/Management.html');
+        if (!htmlResponse.ok) throw new Error(`Failed to load HTML: ${htmlResponse.status}`);
+
+        const htmlContent = await htmlResponse.text();
+        formContainer.innerHTML = htmlContent;
+        console.log('✅ Management HTML loaded');
+
+        // 2️⃣ Load CSS only once
+        this.loadManagementCSS("/Frontend/CSS/Management/Management.css");
+
+        // 3️⃣ Load JS once and wait
+        await this.loadManagementJS("/Frontend/JAVASCRIPT/Management/Management.js");
+
+        // 4️⃣ Initialize Management.js
+        if (typeof window.initializeManagement === "function") {
+            console.log("🚀 Initializing Management...");
+            window.initializeManagement();
+        } else {
+            console.warn("⚠ initializeManagement() not found in Management.js");
         }
+
+        console.log('✅ Management Page fully loaded!');
+    } catch (err) {
+        console.error("❌ Error loading Management:", err);
     }
+}
+
+loadManagementJS(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.dataset.jsScope = "management-only";
+
+        script.onload = () => {
+            console.log("✅ JS loaded:", src);
+            resolve();
+        };
+        script.onerror = () => reject(new Error("Failed to load JS: " + src));
+
+        document.body.appendChild(script);
+    });
+}
+
+loadManagementCSS(href) {
+    // Check if CSS is already loaded
+    if ([...document.styleSheets].some(s => s.href && s.href.includes("Management.css"))) {
+        console.log("⏭ CSS already loaded");
+        return;
+    }
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.dataset.cssScope = "management-only";
+
+    document.head.appendChild(link);
+    console.log("✅ CSS loaded:", href);
+}
 
     // Function to clear Mission & Vision content
     clearMissionVision() {
@@ -254,6 +323,7 @@ async loadSubmissionContent() {
             formContainer.innerHTML = '';
         }
     }
+    
 
     updatePageTitle(page) {
         const titleMap = {
@@ -413,7 +483,47 @@ async loadSubmissionContent() {
     }
 }
 
+// ================================
+// UTILITY FUNCTIONS (Outside Class)
+// ================================
 
+// Utility to load JS only once
+function loadJSOnce(path) {
+    return new Promise(resolve => {
+        if (document.querySelector(`script[src="${path}"]`)) resolve();
+        else {
+            const script = document.createElement("script");
+            script.src = path;
+            script.onload = resolve;
+            document.body.appendChild(script);
+        }
+    });
+}
+
+
+// Load dynamic capstone view page
+async function openDynamicPage(id) {
+    const container = document.getElementById("formContainer");
+
+    try {
+        // Load HTML
+        const htmlRes = await fetch("/Frontend/HTML/ViewManagement.html");
+        const htmlContent = await htmlRes.text();
+        container.innerHTML = htmlContent;
+
+        // Load JS (tama na extension)
+        await loadJSOnce("/Frontend/JAVASCRIPT/Management/ViewManagement.js");
+
+        // Initialize page
+        if (typeof window.initializeViewCapstone === "function") {
+            window.initializeViewCapstone(id);
+        }
+
+    } catch (err) {
+        console.error("❌ Error loading dynamic page:", err);
+        container.innerHTML = `<p>Error loading page</p>`;
+    }
+}
 
 // Make it globally accessible
 let dynamicContentManager;

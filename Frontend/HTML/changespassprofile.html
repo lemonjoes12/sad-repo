@@ -19,83 +19,21 @@
     <div class="dashboard-container">
       <!-- SIDEBAR -->
       <aside class="sidebar">
-        <!-- Logo Section -->
-        <div class="sidebar-header">
-          <div class="logo-icon">
-            <img src="/Frontend/IMAGES/logo.png" class="actual-logo">
-          </div>
-          <h1>E-Capstone</h1>
+      <div class="sidebar-header">
+        <div class="logo-icon">
+          <img src="/Frontend/IMAGES/logo.png" class="actual-logo" alt="E-Capstone Logo">
         </div>
+        <h1>E-Capstone</h1>
+      </div>
 
-        <!-- Navigation Menu -->
-        <nav class="menu">
-          <!-- Home -->
-          <a href="/Frontend/HTML/homePage.html" class="menu-item large">
-            <img src="/Frontend/IMAGES/HomeIcon.png" class="menu-icon" />
-            <span>Home</span>
-          </a>
 
-          <!-- Submission (Collapsible) -->
-          <div class="menu-item dropdown-toggle large">
-            <img src="/Frontend/IMAGES/MenuIcon.png" class="menu-icon">
-            <span>Submission</span>
-            <span class="triangle">&#9654;</span>
-          </div>
 
-          <div class="submenu">
-            <a href="/Frontend/HTML/Submission/applicationDevelopment.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/AppdevIcon.png" class="submenu-icon">
-              Application Development
-            </a>
 
-            <a href="/Frontend/HTML/Submission/webApplication.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/WebapplicaitonIcon.png" class="submenu-icon">
-              Web Application
-            </a>
 
-            <a href="/Frontend/HTML/Submission/gameDevelopment.html" class="submenu-item">
-              <img src="/Frontend//IMAGES/GamedevIcon.png" class="submenu-icon">
-              Game Development
-            </a>
 
-            <a href="/Frontend/HTML/Submission/internetofThings.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/iot.png" class="submenu-icon">
-              Internet of Things
-            </a>
-          </div>
-
-          <!-- Management (Collapsible) -->
-          <div class="menu-item dropdown-toggle large">
-            <img src="/Frontend/IMAGES/MenuIcon.png" class="menu-icon">
-            <span>Management</span>
-            <span class="triangle">&#9654;</span>
-          </div>
-
-          <div class="submenu">
-            <a href="/Frontend/HTML/Management/AppdevData.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/folder.png" class="submenu-icon" />
-              Application Development
-            </a>
-
-            <a href="/Frontend/HTML/Management/webappData.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/folder.png" class="submenu-icon" />
-              Web Application
-            </a>
-
-            <a href="/Frontend/HTML/Management/gamedevData.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/folder.png"class="submenu-icon" />
-              Game Development
-            </a>
-
-            <a href="/Frontend/HTML/Management/InternetofThingsData.html" class="submenu-item">
-              <img src="/Frontend/IMAGES/folder.png" class="submenu-icon" />
-              Internet of Things
-            </a>
-          </div>
-        </nav>
-
-        <!-- Profile Section (Bottom) -->
-        <div class="profile-section">
+      <!-- Profile and Logout sections -->
+      <div class="sidebar-footer">
+          <div class="profile-section">
           <a href="#" class="profile-btn">
             <div class="profile-info">
               <img
@@ -111,14 +49,14 @@
           </a>
         </div>
 
-        <!-- Logout Button -->
-        <div class="profile-section">
+         <div class="profile-section">
           <button id="logoutBtn" class="logout-btn">
             <i class="fas fa-sign-out-alt"></i>
             <span>Logout</span>
           </button>
         </div>
-      </aside>
+      </div>
+    </aside>
 
       <!-- MAIN CONTENT -->
       <main class="main-content">
@@ -202,29 +140,22 @@
   </div>
 </div>
 
-<!-- Logout confirmation popup -->
-<div id="logoutPopup" class="popup" aria-hidden="true" role="dialog" aria-modal="true">
-  <div class="popup-content" role="document">
-    <div class="success-icon" aria-hidden="true">
-      <img
-        src="/Frontend/IMAGES/logout.png"
-        alt="E-Capstone Logo"
-        class="logout-popup-image"
-      />
+    <!-- Logout confirmation popup -->
+    <div id="logoutPopup" class="popup" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="popup-content" role="document">
+       
+      <h2 class="logout-popup-title">Logout Confirmation</h2>
+      <p class="logout-popup-subtitle">Are you sure you want to logout?</p>
+        <div class="logout-actions">
+          <button type="button" class="success-btn confirm-logout">Yes</button>
+          <button type="button" class="cancel-logout">No</button>
+        </div>
+      </div>
     </div>
-
-    <div class="success-title">Do you want to logout now?</div>
-    <div class="success-sub">You will be returned to the login page.</div>
-
-    <div class="logout-actions">
-      <button type="button" class="success-btn confirm-logout">Yes</button>
-      <button type="button" class="cancel-logout">No</button>
-    </div>
-  </div>
-</div>
-
+    
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <script src="/Frontend/JAVASCRIPT/changePassword.js"></script>
 </body>
 </html>
+

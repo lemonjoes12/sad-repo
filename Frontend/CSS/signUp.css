@@ -8,7 +8,7 @@
 
 body {
   height: 100vh;
-  background: url("/Frontend/IMAGES/background.png") center/cover no-repeat;
+  background: url(/Frontend/IMAGES/background.jpg) no-repeat center center/cover;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -82,7 +82,6 @@ label {
   color: #ffffff;
 }
 
-
 input[type="text"], 
 input[type="email"], 
 input[type="password"] {
@@ -100,10 +99,8 @@ input[type="password"] {
   /* adjust ayon sa gusto mong distansya */
    border: 1px solid #ffffffa6;
   font-size: 0.85rem;
-  
-
-  
 }
+
 .left-column .form-section:first-child {
   margin-top: 20px; /* unang input mas malayo sa taas */
 }
@@ -201,15 +198,7 @@ button[type="submit"]:hover {
   text-decoration: underline;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
-  .container {
-    padding: 40px 25px;
-    height: auto;
-  }
-}
-
-/* ===== Popup / Success Modal (based on logIn.css) ===== */
+/* ===== Popup / Success Modal (Adjusted for better appearance and consistency) ===== */
 .popup {
   position: fixed;
   inset: 0;
@@ -229,11 +218,11 @@ button[type="submit"]:hover {
   pointer-events: auto;
 }
 
-/* Card */
+/* Card - Increased size for better visibility */
 .popup-content {
-  width: 420px;
+  width: 480px; /* Increased from 420px */
   max-width: calc(100% - 40px);
-  padding: 36px 34px;
+  padding: 40px 38px; /* Increased padding */
   border-radius: 26px;
   background: linear-gradient(30deg, #26532B 0%, #55B960 100%);
   color: #ffffff;
@@ -245,13 +234,13 @@ button[type="submit"]:hover {
 
 .success-icon {
   display: block;
-  margin: 0 auto 6px;
+  margin: 0 auto 8px; /* Slightly increased margin */
   z-index: 2;
 }
 
 .success-icon svg {
-  width: 60px;
-  height: 60px;
+  width: 70px; /* Increased from 60px */
+  height: 70px; /* Increased from 60px */
   fill: none;
   stroke: #DFF0A8;
   stroke-width: 2;
@@ -259,56 +248,40 @@ button[type="submit"]:hover {
   stroke-linejoin: round;
 }
 
-/* Title / subtitle */
+/* Title / subtitle - Larger fonts */
 .success-title {
-  font-size: 25px;
-  margin: 6px 0 8px;
+  font-size: 30px; /* Increased from 25px */
+  margin: 8px 0 10px; /* Adjusted margins */
   color: #ffffff;
   z-index: 2;
   font-family: 'Roboto', sans-serif;
 }
 
 .success-sub {
-  font-size: 11px;
+  font-size: 17px; /* Increased from 11px */
   color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 18px;
+  margin-bottom: 20px; /* Increased */
   z-index: 2;
   font-family: 'Roboto', sans-serif;
 }
 
-/* Continue button */
+/* Continue button - Larger and better positioned */
 .success-btn {
   display: inline-block;
-  padding: 10px 40px;
+  padding: 12px 45px; /* Increased padding */
   border-radius: 26px;
   background: linear-gradient(180deg, #3fc26b, #1fa24a);
   color: #fff;
   border: 1px solid rgb(51, 141, 26);
   cursor: pointer;
   font-weight: 500;
+  font-size: 16px; /* Added font size for consistency */
   transition: transform 150ms ease, background 150ms ease;
   z-index: 2;
-  margin-top: 28px;
+  margin-top: 30px; /* Adjusted from 28px for better spacing */
 }
 
 .success-btn:hover {
   transform: translateY(-2px);
   background: rgba(60, 197, 19, 0.08);
 }
-
-/* Responsive adjustments for popup */
-@media (max-width: 460px) {
-  .popup-content {
-    width: 92%;
-    padding: 24px;
-    border-radius: 18px;
-  }
-  .success-icon svg {
-    width: 66px;
-    height: 66px;
-  }
-  .success-title {
-    font-size: 20px;
-  }
-}
-   
